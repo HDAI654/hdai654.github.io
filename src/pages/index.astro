@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import profile from '../data/profile.json';
+import projects from '../data/projects.json';
+import contact from '../data/contact.json';
+import { getCollection } from 'astro:content';
+
+const featuredProjects = projects.filter((project) => project.featuredOnHome);
+const heroDescription = profile.hero.descriptionParts.map((part) => part.text).join('');
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 4);
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: profile.siteUrl,
+  image: new URL(profile.profileImage, profile.siteUrl).toString(),
+  email: contact.email,
+  sameAs: [contact.github, contact.linkedin]
+};
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${profile.name} — ${profile.title}`,
+  url: profile.siteUrl,
+  author: { '@type': 'Person', name: profile.name }
+};
+---
+<BaseLayout title={`${profile.name} | ${profile.title}`} description={heroDescription} type="profile" structuredData={[personSchema, websiteSchema]}>
+  <div class="container home-page">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">{profile.hero.eyebrow}</p>
+        <h1 id="hero-title"><span class="accent-text">{profile.name}</span><span class="hero-dash"> – </span><span>{profile.title}</span></h1>
+        <p class="hero-description">{profile.hero.descriptionParts.map((part) => part.highlight ? <span>{part.text}</span> : part.text)}</p>
+        <div class="hero-actions"><a class="button button-primary" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a></div>
+        <dl class="hero-stats">
+          {profile.hero.stats.map((stat) => <div class="hero-stat"><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}
+        </dl>
+      </div>
+      <div class="hero-portrait-wrap">
+        <img class="hero-portrait" src={profile.profileImage} alt={`${profile.name}, ${profile.title}`} width="460" height="460" fetchpriority="high" />
+      </div>
+    </section>
+
+    <section class="home-section projects-section" aria-labelledby="projects-title">
+      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2 id="projects-title">Projects</h2></div><a class="section-link" href={contact.github} target="_blank" rel="noopener noreferrer">All projects <span aria-hidden="true">↗</span></a></div>
+      <div class="project-grid">{featuredProjects.map((project) => <ProjectCard project={project} />)}</div>
+    </section>
+
+    <section class="home-section recent-articles" aria-labelledby="recent-articles-title">
+      <div class="section-heading"><div><p class="eyebrow">WRITING & IDEAS</p><h2 id="recent-articles-title">Recent articles</h2></div><a class="section-link" href="/blog/">All articles <span aria-hidden="true">→</span></a></div>
+      {posts.length > 0 ? <div class="blog-grid">{posts.map((post) => <BlogCard post={post} readingTime={Math.max(1, Math.ceil(post.body.trim().split(/\s+/).length / 220))} />)}</div> : <p class="empty-note">New technical articles are in the works. Check back soon.</p>}
+    </section>
+  </div>
+</BaseLayout>

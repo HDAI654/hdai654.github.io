@@ -1,0 +1,88 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+import profile from '../data/profile.json';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  canonicalUrl?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, image, type = 'website', canonicalUrl, publishedTime, modifiedTime, tags, structuredData, noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Engineering Notes`} href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <SEO title={title} description={description} image={image} type={type} canonicalUrl={canonicalUrl} publishedTime={publishedTime} modifiedTime={modifiedTime} tags={tags} structuredData={structuredData} noindex={noindex} />
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('site-theme');
+          document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <Navbar />
+      <main id="main-content" class="site-main"><slot /></main>
+      <Footer />
+    </div>
+    <script>
+      const root = document.documentElement;
+      const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('.primary-nav');
+
+      function updateThemeButton() {
+        const isDark = root.dataset.theme === 'dark';
+        themeButton?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0b0b0c' : '#f7f7f6');
+      }
+
+      updateThemeButton();
+      themeButton?.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('site-theme', root.dataset.theme ?? 'dark'); } catch { /* Storage can be unavailable. */ }
+        updateThemeButton();
+      });
+
+      menuButton?.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') !== 'true';
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+        nav?.classList.toggle('is-open', isOpen);
+      });
+
+      nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        nav?.classList.remove('is-open');
+        menuButton?.setAttribute('aria-expanded', 'false');
+        menuButton?.setAttribute('aria-label', 'Open navigation');
+      }));
+    </script>
+  </body>
+</html>

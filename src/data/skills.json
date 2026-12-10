@@ -1,0 +1,27 @@
+[
+  {
+    "id": "languages",
+    "title": "Programming Languages",
+    "items": ["Python", "Go"]
+  },
+  {
+    "id": "backend",
+    "title": "Backend & APIs",
+    "items": ["Django", "Django REST Framework", "FastAPI", "REST", "GraphQL", "WebSockets", "gRPC"]
+  },
+  {
+    "id": "architecture",
+    "title": "Software Architecture",
+    "items": ["Microservices", "Event-Driven Architecture", "Domain-Driven Design", "Clean Architecture", "Hexagonal Architecture", "System Design"]
+  },
+  {
+    "id": "data-messaging",
+    "title": "Data & Messaging",
+    "items": ["PostgreSQL", "Redis", "Kafka", "RabbitMQ"]
+  },
+  {
+    "id": "infrastructure",
+    "title": "Infrastructure & Delivery",
+    "items": ["Docker", "Docker Compose", "CI/CD"]
+  }
+]

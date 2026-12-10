@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import profile from '../../data/profile.json';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categories = [...new Set(posts.map((post) => post.data.category))].sort();
+function estimateReadingTime(body: string) { return Math.max(1, Math.ceil(body.trim().split(/\s+/).length / 220)); }
+---
+<BaseLayout title={`Blog | ${profile.name}`} description={`Technical articles and engineering notes by ${profile.name} on software architecture, backend engineering, and distributed systems.`}>
+  <div class="container page-shell blog-index-page">
+    <header class="page-header blog-page-header">
+      <p class="eyebrow">WRITING & IDEAS</p>
+      <h1>Engineering <span class="accent-text">notes.</span></h1>
+      <p class="page-lead">Technical articles, practical lessons, and thoughts on building software systems.</p>
+    </header>
+    <div class="blog-tools">
+      <label class="search-field"><span class="sr-only">Search articles</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="article-search" type="search" placeholder="Search articles..." autocomplete="off" /></label>
+      <div class="category-filters" aria-label="Filter by category"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>{categories.map((category) => <button class="filter-button" type="button" data-filter={category} aria-pressed="false">{category}</button>)}</div>
+    </div>
+    <p class="results-count" id="results-count" aria-live="polite">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</p>
+    {posts.length > 0 ? <div class="blog-grid blog-list-grid" id="blog-results">{posts.map((post) => <BlogCard post={post} readingTime={estimateReadingTime(post.body)} />)}</div> : <div class="empty-state"><h2>Articles are coming soon.</h2><p>New technical writing is in progress. Please check back later.</p></div>}
+    <p class="empty-state search-empty" id="search-empty" hidden>No articles match your search. Try another title, topic, or tag.</p>
+  </div>
+  <script>
+    const searchInput = document.querySelector<HTMLInputElement>('#article-search');
+    const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('.filter-button')];
+    const cards = [...document.querySelectorAll<HTMLElement>('.blog-card')];
+    const resultsCount = document.querySelector<HTMLElement>('#results-count');
+    const emptyMessage = document.querySelector<HTMLElement>('#search-empty');
+    let activeFilter = 'all';
+
+    function updateResults() {
+      const query = searchInput?.value.trim().toLowerCase() ?? '';
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesQuery = (card.dataset.search ?? '').includes(query);
+        const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const show = matchesQuery && matchesFilter;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (resultsCount) resultsCount.textContent = `${visible} ${visible === 1 ? 'article' : 'articles'}`;
+      if (emptyMessage) emptyMessage.hidden = visible !== 0;
+    }
+
+    searchInput?.addEventListener('input', updateResults);
+    filterButtons.forEach((button) => button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter ?? 'all';
+      filterButtons.forEach((candidate) => {
+        const active = candidate === button;
+        candidate.classList.toggle('is-active', active);
+        candidate.setAttribute('aria-pressed', String(active));
+      });
+      updateResults();
+    }));
+  </script>
+</BaseLayout>

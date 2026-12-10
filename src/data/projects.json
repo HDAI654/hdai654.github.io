@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cap",
+    "name": "Cap",
+    "subtitle": "Distributed Stock Exchange Platform",
+    "description": "A distributed trading platform covering orders, matching, trades, wallets, holdings, and market data.",
+    "highlights": [
+      "Price-time-priority matching with reservation, execution, cancellation, and financial state transitions.",
+      "Domain-Driven Design and Hexagonal Architecture.",
+      "RabbitMQ messaging with REST and WebSocket interfaces."
+    ],
+    "technologies": ["Python", "Go", "FastAPI", "RabbitMQ", "PostgreSQL", "Redis", "WebSockets"],
+    "url": "https://github.com/HDAI654/Cap",
+    "featuredOnHome": true,
+    "featuredOnAbout": true,
+    "showOnResume": true
+  },
+  {
+    "id": "kologram",
+    "name": "Kologram",
+    "subtitle": "Distributed Marketplace Platform",
+    "description": "A distributed marketplace built around independently deployable marketplace, communication, and notification services.",
+    "highlights": [
+      "RabbitMQ-driven event flows for asynchronous, loosely coupled workflows.",
+      "REST, GraphQL, and WebSocket interfaces.",
+      "Domain-Driven Design and Hexagonal Architecture."
+    ],
+    "technologies": ["Python", "Go", "FastAPI", "Django", "GraphQL", "RabbitMQ", "PostgreSQL", "Redis"],
+    "url": "https://github.com/HDAI654/Kologram",
+    "featuredOnHome": true,
+    "featuredOnAbout": true,
+    "showOnResume": true
+  }
+]

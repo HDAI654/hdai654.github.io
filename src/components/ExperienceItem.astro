@@ -1,0 +1,20 @@
+---
+interface Experience {
+  position: string;
+  employmentType: string;
+  company: string;
+  location?: string;
+  startDate: string;
+  endDate: string;
+  responsibilities: string[];
+  technologies?: string[];
+}
+const { experience } = Astro.props as { experience: Experience };
+---
+<article class="experience-item">
+  <div class="experience-meta"><span>{experience.startDate} – {experience.endDate}</span><span>{experience.employmentType}{experience.location ? ` · ${experience.location}` : ''}</span></div>
+  <h3>{experience.position}</h3>
+  <p class="experience-company">{experience.company}</p>
+  <ul class="detail-list">{experience.responsibilities.map((item) => <li>{item}</li>)}</ul>
+  {experience.technologies && experience.technologies.length > 0 && <ul class="tag-list experience-tags" aria-label="Technologies">{experience.technologies.map((item) => <li class="tag">{item}</li>)}</ul>}
+</article>

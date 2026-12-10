@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import profile from '../data/profile.json';
+import experience from '../data/experience.json';
+import projects from '../data/projects.json';
+import skills from '../data/skills.json';
+import contact from '../data/contact.json';
+import education from '../data/education.json';
+import certifications from '../data/certifications.json';
+
+interface EducationEntry { qualification: string; institution: string; period?: string; description?: string }
+interface CertificationEntry { name: string; issuer: string; date?: string }
+const educationItems = education as EducationEntry[];
+const certificationItems = certifications as CertificationEntry[];
+const selectedProjects = projects.filter((project) => project.featuredOnAbout);
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.title,
+    url: profile.siteUrl,
+    email: contact.email,
+    image: new URL(profile.profileImage, profile.siteUrl).toString(),
+    sameAs: [contact.github, contact.linkedin]
+  }
+};
+---
+<BaseLayout title={`About | ${profile.name}`} description={profile.about.professionalSummary} type="profile" structuredData={personSchema}>
+  <div class="container page-shell profile-page">
+    <header class="profile-header">
+      <div>
+        <p class="eyebrow">ABOUT ME</p>
+        <h1>{profile.name}<span class="accent-text">.</span></h1>
+        <p class="profile-role">{profile.title} <span aria-hidden="true">·</span> {profile.about.subtitle}</p>
+        <p class="profile-summary">{profile.about.professionalSummary}</p>
+      </div>
+      <a class="button button-primary resume-download" href="/files/hamed-amiri-resume.pdf" download>
+        Download résumé <span aria-hidden="true">↓</span>
+      </a>
+    </header>
+
+    <section class="profile-section" aria-labelledby="biography-heading">
+      <div class="profile-section-heading"><span>01</span><h2 id="biography-heading">About</h2></div>
+      <div class="profile-section-content profile-biography">
+        {profile.about.biography.map((paragraph) => <p>{paragraph}</p>)}
+        {(profile.showAgePublicly && profile.age) || profile.location ? <p class="profile-facts">{profile.showAgePublicly && profile.age ? <span>{profile.age} years old</span> : null}{profile.location ? <span>{profile.location}</span> : null}</p> : null}
+      </div>
+    </section>
+
+    <section class="profile-section" aria-labelledby="interests-heading">
+      <div class="profile-section-heading"><span>02</span><h2 id="interests-heading">Engineering focus</h2></div>
+      <div class="profile-section-content"><ul class="profile-interest-list">{profile.about.interests.map((interest) => <li>{interest}</li>)}</ul></div>
+    </section>
+
+    <section class="profile-section" aria-labelledby="skills-heading">
+      <div class="profile-section-heading"><span>03</span><h2 id="skills-heading">Technical skills</h2></div>
+      <div class="profile-section-content profile-skills">{skills.map((group) => <SkillGroup group={group} />)}</div>
+    </section>
+
+    <section class="profile-section" aria-labelledby="experience-heading">
+      <div class="profile-section-heading"><span>04</span><h2 id="experience-heading">Experience</h2></div>
+      <div class="profile-section-content profile-experience">{experience.map((item) => <ExperienceItem experience={item} />)}</div>
+    </section>
+
+    {selectedProjects.length > 0 && <section class="profile-section" aria-labelledby="projects-heading">
+      <div class="profile-section-heading"><span>05</span><h2 id="projects-heading">Selected projects</h2></div>
+      <div class="profile-section-content profile-projects">{selectedProjects.map((project) => <ProjectCard project={project} />)}</div>
+    </section>}
+
+    {educationItems.length > 0 && <section class="profile-section" aria-labelledby="education-heading">
+      <div class="profile-section-heading"><span>06</span><h2 id="education-heading">Education</h2></div>
+      <div class="profile-section-content profile-records">{educationItems.map((item) => <article><h3>{item.qualification}</h3><p class="record-meta">{item.institution}{item.period ? ` · ${item.period}` : ''}</p>{item.description && <p>{item.description}</p>}</article>)}</div>
+    </section>}
+
+    {certificationItems.length > 0 && <section class="profile-section" aria-labelledby="certifications-heading">
+      <div class="profile-section-heading"><span>07</span><h2 id="certifications-heading">Certifications</h2></div>
+      <div class="profile-section-content profile-records">{certificationItems.map((item) => <article><h3>{item.name}</h3><p class="record-meta">{item.issuer}{item.date ? ` · ${item.date}` : ''}</p></article>)}</div>
+    </section>}
+
+    <div class="profile-contact-line">
+      <span>Interested in working together?</span>
+      <a href={`mailto:${contact.email}`}>Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</BaseLayout>

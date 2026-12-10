@@ -1,0 +1,34 @@
+[
+  {
+    "id": "agrad-backend-developer",
+    "position": "Backend Developer",
+    "employmentType": "Part-time",
+    "company": "Agrad Web Company",
+    "location": "Remote",
+    "startDate": "Jan 2023",
+    "endDate": "Nov 2025",
+    "description": "",
+    "responsibilities": [
+      "Designed and developed backend systems with Django and FastAPI across web application workflows.",
+      "Built REST APIs, web scrapers, and Telegram bots for application and automation workflows.",
+      "Integrated Redis for caching and rate limiting, and Kafka for asynchronous microservice processing."
+    ],
+    "technologies": ["Python", "Django", "FastAPI", "Redis", "Kafka"]
+  },
+  {
+    "id": "acharcheck-backend-developer",
+    "position": "Backend Developer",
+    "employmentType": "Contract",
+    "company": "Acharcheck Company",
+    "location": "Remote",
+    "startDate": "Mar 2024",
+    "endDate": "Dec 2025",
+    "description": "",
+    "responsibilities": [
+      "Architected backend applications using FastAPI, Django, and Django REST Framework.",
+      "Designed services around microservice and event-driven architectures for scalable backend workflows.",
+      "Integrated Kafka and Redis for asynchronous service communication, sessions, and real-time workflows."
+    ],
+    "technologies": ["Python", "FastAPI", "Django REST Framework", "Kafka", "Redis"]
+  }
+]

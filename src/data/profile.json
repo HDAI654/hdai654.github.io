@@ -1,0 +1,71 @@
+{
+  "siteUrl": "https://hdai654.github.io",
+  "name": "Hamed Amiri",
+  "username": "hdai654",
+  "title": "Software Engineer",
+  "age": null,
+  "showAgePublicly": false,
+  "location": null,
+  "profileImage": "/images/hamed-amiri-backend-engineer.jpg",
+  "hero": {
+    "eyebrow": "SOFTWARE ENGINEER",
+    "stats": [
+      {
+        "value": "Python",
+        "label": "Primary Language"
+      },
+      {
+        "value": "Go",
+        "label": "Backend Engineering"
+      },
+      {
+        "value": "Systems",
+        "label": "Architecture Focus"
+      }
+    ],
+    "descriptionParts": [
+      {
+        "text": "Software Engineer specializing in "
+      },
+      {
+        "text": "backend and distributed systems",
+        "highlight": true
+      },
+      {
+        "text": ", building "
+      },
+      {
+        "text": "microservices",
+        "highlight": true
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "event-driven architectures",
+        "highlight": true
+      },
+      {
+        "text": " with Python and Go."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "ABOUT ME",
+    "heading": "A bit about who I am",
+    "biography": [
+      "I'm Hamed Amiri — a Software Engineer focused on backend and distributed systems. I build microservices, event-driven systems, and API-driven applications with Python and Go.",
+      "I focus on system design, software architecture, and clear domain boundaries through Domain-Driven Design, Clean Architecture, and Hexagonal Architecture."
+    ],
+    "professionalSummary": "Software Engineer focused on backend engineering and distributed systems. Experienced in designing API-driven applications, microservices, and event-driven workflows with Python and Go. Interested in software architecture, system design, and building maintainable systems with clear domain boundaries.",
+    "interests": [
+      "Backend Engineering",
+      "Software Architecture",
+      "Distributed Systems",
+      "System Design",
+      "AI Systems Architecture",
+      "Computer Science"
+    ],
+    "subtitle": "Backend Engineering & Distributed Systems"
+  }
+}

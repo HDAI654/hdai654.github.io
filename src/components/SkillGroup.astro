@@ -1,0 +1,8 @@
+---
+interface SkillGroup { title: string; items: string[] }
+const { group } = Astro.props as { group: SkillGroup };
+---
+<section class="skill-group">
+  <h3>{group.title}</h3>
+  <ul class="tag-list">{group.items.map((item) => <li class="tag">{item}</li>)}</ul>
+</section>

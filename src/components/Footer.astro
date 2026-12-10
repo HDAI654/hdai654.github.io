@@ -1,0 +1,10 @@
+---
+import profile from '../data/profile.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} <a href="/">{profile.name}</a> <span class="footer-handle">({profile.username})</span>. All rights reserved.</p>
+    <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
