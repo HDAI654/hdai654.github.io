@@ -2,6 +2,7 @@
   "siteUrl": "https://hdai654.github.io",
   "name": "Hamed Amiri",
   "username": "hdai654",
+  "home_page_title":"Hamed Amiri | Software Engineer — Backend, Architecture & Distributed Systems",
   "title": "Software Engineer",
   "age": null,
   "showAgePublicly": false,
@@ -43,6 +44,6 @@
       "I’m a Software Engineer specializing in backend engineering, software architecture, and distributed systems. I design and develop backend applications and distributed services, with a focus on system design, architectural patterns, and building maintainable software using Python and Go.",
       "My engineering approach is grounded in architectural principles such as Domain-Driven Design (DDD), Clean Architecture, and Hexagonal Architecture. I focus on defining clear system boundaries, designing service interactions, managing complexity, and making architectural decisions that support the long-term evolution of software systems."
     ],
-    "subtitle": "Software Engineer | Backend Engineering & Distributed Systems"
+    "subtitle": "Software Engineer | Backend Engineering, Software Architecture & Distributed Systems"
   }
 }

@@ -28,7 +28,7 @@ const websiteSchema = {
   author: { '@type': 'Person', name: profile.name }
 };
 ---
-<BaseLayout title={`${profile.name} | ${profile.title}`} description={heroDescription} type="profile" structuredData={[personSchema, websiteSchema]}>
+<BaseLayout title={`${profile.home_page_title}`} description={heroDescription} type="profile" structuredData={[personSchema, websiteSchema]}>
   <div class="container home-page">
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="hero-copy">
