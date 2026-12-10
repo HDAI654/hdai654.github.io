@@ -3,25 +3,62 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import profile from '../data/profile.json';
 import contact from '../data/contact.json';
 
-interface OtherContactLink { label: string; value: string; url: string }
+interface OtherContactLink {
+  label: string;
+  value: string;
+  url: string;
+}
+
 const otherLinks = contact.otherLinks as OtherContactLink[];
+
 const contactItems = [
-  { label: 'Email', value: contact.email, href: `mailto:${contact.email}`, external: false },
-  ...(contact.phone ? [{ label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replaceAll(' ', '')}`, external: false }] : []),
-  { label: 'GitHub', value: contact.githubDisplay, href: contact.github, external: true },
-  { label: 'LinkedIn', value: contact.linkedinDisplay, href: contact.linkedin, external: true },
-  ...otherLinks.map((link) => ({ label: link.label, value: link.value, href: link.url, external: true }))
+  {
+    label: 'Email',
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+    external: false
+  },
+  {
+    label: 'GitHub',
+    value: contact.githubDisplay,
+    href: contact.github,
+    external: true
+  },
+  ...otherLinks.map((link) => ({
+    label: link.label,
+    value: link.value,
+    href: link.url,
+    external: true
+  }))
 ];
 ---
-<BaseLayout title={`Contact | ${profile.name}`} description={contact.page.description}>
+
+<BaseLayout
+  title={`Contact | ${profile.name}`}
+  description={contact.page.description}
+>
   <div class="container page-shell contact-page">
     <header class="page-header contact-page-header">
       <p class="eyebrow">{contact.page.eyebrow}</p>
       <h1>{contact.page.heading}<span class="accent-text">.</span></h1>
       <p class="page-lead">{contact.page.description}</p>
     </header>
+
     <section class="contact-list" aria-label="Contact information">
-      {contactItems.map((item) => <a class="contact-row" href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'me noopener noreferrer' : undefined}><span class="contact-label">{item.label}</span><span class="contact-value">{item.value}</span><span class="contact-arrow" aria-hidden="true">↗</span></a>)}
+      {
+        contactItems.map((item) => (
+          <a
+            class="contact-row"
+            href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'me noopener noreferrer' : undefined}
+          >
+            <span class="contact-label">{item.label}</span>
+            <span class="contact-value">{item.value}</span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))
+      }
     </section>
   </div>
 </BaseLayout>

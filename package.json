@@ -10,11 +10,8 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "prebuild": "node scripts/generate-resume-pdf.mjs",
     "build": "astro build",
-    "preview": "astro preview",
-    "generate:resume": "node scripts/generate-resume-pdf.mjs",
-    "predev": "node scripts/generate-resume-pdf.mjs"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

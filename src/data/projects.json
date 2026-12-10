@@ -2,14 +2,24 @@
   {
     "id": "cap",
     "name": "Cap",
-    "subtitle": "Distributed Stock Exchange Platform",
-    "description": "A distributed trading platform covering orders, matching, trades, wallets, holdings, and market data.",
+    "subtitle": "Event-Driven Stock Exchange Backend",
+    "description": "A microservices-based stock exchange backend that handles order intake, price-time-priority matching, trade execution, wallet and holdings updates, and market-data delivery through asynchronous events.",
     "highlights": [
-      "Price-time-priority matching with reservation, execution, cancellation, and financial state transitions.",
-      "Domain-Driven Design and Hexagonal Architecture.",
-      "RabbitMQ messaging with REST and WebSocket interfaces."
+      "Implemented an in-memory price-time-priority order book that processes order submissions and cancellations and publishes trade and fill events.",
+      "Separated order intake, matching, wallet, market-data, and notification workflows into dedicated services, using Domain-Driven Design and Hexagonal Architecture.",
+      "Used RabbitMQ for order and trade event flows, Redis for order-book and market-data snapshots, and REST and WebSocket interfaces for client access."
     ],
-    "technologies": ["Python", "Go", "FastAPI", "RabbitMQ", "PostgreSQL", "Redis", "WebSockets"],
+    "technologies": [
+      "Python",
+      "Go",
+      "FastAPI",
+      "RabbitMQ",
+      "PostgreSQL",
+      "Redis",
+      "REST",
+      "WebSockets",
+      "Docker"
+    ],
     "url": "https://github.com/HDAI654/Cap",
     "featuredOnHome": true,
     "featuredOnAbout": true,
@@ -18,14 +28,26 @@
   {
     "id": "kologram",
     "name": "Kologram",
-    "subtitle": "Distributed Marketplace Platform",
-    "description": "A distributed marketplace built around independently deployable marketplace, communication, and notification services.",
+    "subtitle": "Microservices-Based Marketplace Backend",
+    "description": "A microservices-based marketplace backend for buyer and seller accounts, category and listing management, real-time conversations, staff moderation, and asynchronous email delivery.",
     "highlights": [
-      "RabbitMQ-driven event flows for asynchronous, loosely coupled workflows.",
-      "REST, GraphQL, and WebSocket interfaces.",
-      "Domain-Driven Design and Hexagonal Architecture."
+      "Built a Go API gateway for JWT validation, CORS, rate limiting, and HTTP and WebSocket routing across the services.",
+      "Implemented GraphQL category and listing APIs alongside a Go WebSocket service for real-time buyer-seller conversations.",
+      "Routed account, listing, and chat domain events through RabbitMQ to a dedicated notification worker, with PostgreSQL service databases and Redis-backed session and verification-token storage."
     ],
-    "technologies": ["Python", "Go", "FastAPI", "Django", "GraphQL", "RabbitMQ", "PostgreSQL", "Redis"],
+    "technologies": [
+      "Python",
+      "Go",
+      "FastAPI",
+      "Django",
+      "REST",
+      "GraphQL",
+      "WebSockets",
+      "RabbitMQ",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
     "url": "https://github.com/HDAI654/Kologram",
     "featuredOnHome": true,
     "featuredOnAbout": true,

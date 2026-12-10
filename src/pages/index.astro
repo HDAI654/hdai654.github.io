@@ -18,7 +18,7 @@ const personSchema = {
   url: profile.siteUrl,
   image: new URL(profile.profileImage, profile.siteUrl).toString(),
   email: contact.email,
-  sameAs: [contact.github, contact.linkedin]
+  sameAs: [contact.github, ...contact.otherLinks.map((link) => link.url)].filter(Boolean)
 };
 const websiteSchema = {
   '@context': 'https://schema.org',

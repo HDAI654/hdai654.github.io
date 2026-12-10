@@ -9,11 +9,18 @@
     "endDate": "Nov 2025",
     "description": "",
     "responsibilities": [
-      "Designed and developed backend systems with Django and FastAPI across web application workflows.",
-      "Built REST APIs, web scrapers, and Telegram bots for application and automation workflows.",
-      "Integrated Redis for caching and rate limiting, and Kafka for asynchronous microservice processing."
+      "Developed backend features and REST APIs for web applications and business workflows using Django and FastAPI.",
+      "Built web scrapers and Telegram bots to automate data collection and customer-support workflows.",
+      "Integrated Redis for caching and rate limiting, and Apache Kafka for asynchronous processing across microservice workflows."
     ],
-    "technologies": ["Python", "Django", "FastAPI", "Redis", "Kafka"]
+    "technologies": [
+      "Python",
+      "Django",
+      "FastAPI",
+      "REST",
+      "Redis",
+      "Apache Kafka"
+    ]
   },
   {
     "id": "acharcheck-backend-developer",
@@ -25,10 +32,17 @@
     "endDate": "Dec 2025",
     "description": "",
     "responsibilities": [
-      "Architected backend applications using FastAPI, Django, and Django REST Framework.",
-      "Designed services around microservice and event-driven architectures for scalable backend workflows.",
-      "Integrated Kafka and Redis for asynchronous service communication, sessions, and real-time workflows."
+      "Designed and developed backend applications using FastAPI, Django, and Django REST Framework.",
+      "Structured backend services around microservice and event-driven architecture patterns, with an emphasis on separating service responsibilities.",
+      "Integrated Apache Kafka for asynchronous inter-service communication and Redis for session storage and real-time backend workflows."
     ],
-    "technologies": ["Python", "FastAPI", "Django REST Framework", "Kafka", "Redis"]
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Django",
+      "Django REST Framework",
+      "Apache Kafka",
+      "Redis"
+    ]
   }
 ]

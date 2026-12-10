@@ -1,11 +1,14 @@
 {
   "email": "kolbop.code@gmail.com",
-  "phone": "+98 994 503 0942",
   "github": "https://github.com/HDAI654",
-  "linkedin": "https://linkedin.com/in/hamed654",
-  "otherLinks": [],
+  "otherLinks": [
+    {
+      "label": "DEV Community",
+      "value": "dev.to/hdai654",
+      "url": "https://dev.to/hdai654"
+    }
+  ],
   "githubDisplay": "github.com/HDAI654",
-  "linkedinDisplay": "linkedin.com/in/hamed654",
   "page": {
     "eyebrow": "CONTACT",
     "heading": "Let's connect",
