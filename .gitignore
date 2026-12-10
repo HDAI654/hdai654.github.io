@@ -6,5 +6,6 @@ dist/
 !.env.example
 .DS_Store
 *.log
+commit.md
 
 public/files/hamed-amiri-resume.pdf
