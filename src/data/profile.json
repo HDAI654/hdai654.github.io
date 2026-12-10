@@ -40,8 +40,8 @@
     "eyebrow": "ABOUT ME",
     "heading": "A bit about who I am",
     "biography": [
-      "I’m a Software Engineer focused on backend development and distributed systems. My work involves building API-driven applications and backend services, primarily with Python and Go.",
-      "Beyond implementation, I’m interested in software architecture and system design. I explore concepts and practices such as Domain-Driven Design (DDD), Clean Architecture, and Hexagonal Architecture to better understand how to structure software, define system boundaries, and manage complexity."
+      "I’m a Software Engineer specializing in backend engineering, software architecture, and distributed systems. I design and develop backend applications and distributed services, with a focus on system design, architectural patterns, and building maintainable software using Python and Go.",
+      "My engineering approach is grounded in architectural principles such as Domain-Driven Design (DDD), Clean Architecture, and Hexagonal Architecture. I focus on defining clear system boundaries, designing service interactions, managing complexity, and making architectural decisions that support the long-term evolution of software systems."
     ],
     "subtitle": "Software Engineer | Backend Engineering & Distributed Systems"
   }
