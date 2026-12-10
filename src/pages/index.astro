@@ -33,12 +33,9 @@ const websiteSchema = {
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">{profile.hero.eyebrow}</p>
-        <h1 id="hero-title"><span class="accent-text">{profile.name}</span><span class="hero-dash"> – </span><span>{profile.title}</span></h1>
+        <h1 id="hero-title"><span class="accent-text">{profile.name}</span> – <span>{profile.title}</span></h1>
         <p class="hero-description">{profile.hero.descriptionParts.map((part) => part.highlight ? <span>{part.text}</span> : part.text)}</p>
         <div class="hero-actions"><a class="button button-primary" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a></div>
-        <dl class="hero-stats">
-          {profile.hero.stats.map((stat) => <div class="hero-stat"><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}
-        </dl>
       </div>
       <div class="hero-portrait-wrap">
         <img class="hero-portrait" src={profile.profileImage} alt={`${profile.name}, ${profile.title}`} width="460" height="460" fetchpriority="high" />

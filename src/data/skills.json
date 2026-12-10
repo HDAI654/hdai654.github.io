@@ -1,27 +1,55 @@
 [
   {
     "id": "languages",
-    "title": "Programming Languages",
-    "items": ["Python", "Go"]
+    "title": "Programming & Query Languages",
+    "items": ["Python", "Go", "C", "SQL"]
   },
   {
     "id": "backend",
-    "title": "Backend & APIs",
-    "items": ["Django", "Django REST Framework", "FastAPI", "REST", "GraphQL", "WebSockets", "gRPC"]
+    "title": "Backend Frameworks & APIs",
+    "items": [
+      "FastAPI",
+      "Django",
+      "Django REST Framework",
+      "REST",
+      "GraphQL",
+      "WebSockets",
+      "gRPC"
+    ]
   },
   {
     "id": "architecture",
-    "title": "Software Architecture",
-    "items": ["Microservices", "Event-Driven Architecture", "Domain-Driven Design", "Clean Architecture", "Hexagonal Architecture", "System Design"]
+    "title": "Architecture & Design",
+    "items": [
+      "Microservices",
+      "Event-Driven Architecture",
+      "Domain-Driven Design",
+      "Clean Architecture",
+      "Hexagonal Architecture"
+    ]
   },
   {
-    "id": "data-messaging",
-    "title": "Data & Messaging",
-    "items": ["PostgreSQL", "Redis", "Kafka", "RabbitMQ"]
+    "id": "databases",
+    "title": "Databases & Caching",
+    "items": ["PostgreSQL", "MySQL", "MongoDB", "Redis"]
+  },
+  {
+    "id": "messaging",
+    "title": "Messaging Systems",
+    "items": ["Apache Kafka", "RabbitMQ"]
   },
   {
     "id": "infrastructure",
     "title": "Infrastructure & Delivery",
-    "items": ["Docker", "Docker Compose", "CI/CD"]
+    "items": ["Docker/Docker Compose", "CI/CD"]
+  },
+  {
+    "id": "testing",
+    "title": "Testing",
+    "items": [
+      "Unit Testing",
+      "Integration Testing",
+      "End-to-End Testing"
+    ]
   }
 ]

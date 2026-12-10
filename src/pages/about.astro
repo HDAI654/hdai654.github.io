@@ -1,8 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ExperienceItem from '../components/ExperienceItem.astro';
-import SkillGroup from '../components/SkillGroup.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import profile from '../data/profile.json';
 import experience from '../data/experience.json';
 import projects from '../data/projects.json';
@@ -11,11 +8,23 @@ import contact from '../data/contact.json';
 import education from '../data/education.json';
 import certifications from '../data/certifications.json';
 
-interface EducationEntry { qualification: string; institution: string; period?: string; description?: string }
-interface CertificationEntry { name: string; issuer: string; date?: string }
+interface EducationEntry {
+  qualification: string;
+  institution: string;
+  period?: string;
+  description?: string;
+}
+
+interface CertificationEntry {
+  name: string;
+  issuer: string;
+  date?: string;
+}
+
 const educationItems = education as EducationEntry[];
 const certificationItems = certifications as CertificationEntry[];
 const selectedProjects = projects.filter((project) => project.featuredOnAbout);
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -26,65 +35,302 @@ const personSchema = {
     url: profile.siteUrl,
     email: contact.email,
     image: new URL(profile.profileImage, profile.siteUrl).toString(),
-    sameAs: [contact.github, contact.linkedin]
+    sameAs: [contact.github, contact.linkedin].filter(Boolean)
   }
 };
 ---
-<BaseLayout title={`About | ${profile.name}`} description={profile.about.professionalSummary} type="profile" structuredData={personSchema}>
-  <div class="container page-shell profile-page">
-    <header class="profile-header">
-      <div>
-        <p class="eyebrow">ABOUT ME</p>
+
+<BaseLayout
+  title={`About | ${profile.name}`}
+  description={profile.about.professionalSummary}
+  type="profile"
+  structuredData={personSchema}
+>
+  <div class="container page-shell about-document">
+    <header class="about-header">
+      <div class="about-header-copy">
+        <p class="eyebrow">ABOUT</p>
         <h1>{profile.name}<span class="accent-text">.</span></h1>
-        <p class="profile-role">{profile.title} <span aria-hidden="true">·</span> {profile.about.subtitle}</p>
-        <p class="profile-summary">{profile.about.professionalSummary}</p>
+        <p class="about-role">{profile.about.subtitle}</p>
       </div>
-      <a class="button button-primary resume-download" href="/files/hamed-amiri-resume.pdf" download>
-        Download résumé <span aria-hidden="true">↓</span>
-      </a>
     </header>
 
-    <section class="profile-section" aria-labelledby="biography-heading">
-      <div class="profile-section-heading"><span>01</span><h2 id="biography-heading">About</h2></div>
-      <div class="profile-section-content profile-biography">
+    <section class="about-section" aria-labelledby="about-background-heading">
+      <h2 id="about-background-heading">About me</h2>
+      <div class="about-section-body about-biography">
         {profile.about.biography.map((paragraph) => <p>{paragraph}</p>)}
-        {(profile.showAgePublicly && profile.age) || profile.location ? <p class="profile-facts">{profile.showAgePublicly && profile.age ? <span>{profile.age} years old</span> : null}{profile.location ? <span>{profile.location}</span> : null}</p> : null}
+        {((profile.showAgePublicly && profile.age) || profile.location) && (
+          <p class="about-facts">
+            {profile.showAgePublicly && profile.age && <span>{profile.age} years old</span>}
+            {profile.location && <span>{profile.location}</span>}
+          </p>
+        )}
       </div>
     </section>
 
-    <section class="profile-section" aria-labelledby="interests-heading">
-      <div class="profile-section-heading"><span>02</span><h2 id="interests-heading">Engineering focus</h2></div>
-      <div class="profile-section-content"><ul class="profile-interest-list">{profile.about.interests.map((interest) => <li>{interest}</li>)}</ul></div>
-    </section>
+    {experience.length > 0 && (
+      <section class="about-section" aria-labelledby="about-experience-heading">
+        <h2 id="about-experience-heading">Experience</h2>
+        <div class="about-section-body about-entry-list">
+          {experience.map((item) => (
+            <article class="about-entry">
+              <div class="about-entry-heading">
+                <h3>{item.position}</h3>
+                <p class="about-entry-dates">{item.startDate} – {item.endDate}</p>
+              </div>
+              <p class="about-entry-meta">
+                {item.company}
+                {item.employmentType ? ` · ${item.employmentType}` : ''}
+                {item.location ? ` · ${item.location}` : ''}
+              </p>
+              {item.description && <p class="about-entry-description">{item.description}</p>}
+              {item.responsibilities?.length > 0 && (
+                <ul class="about-bullets">
+                  {item.responsibilities.map((responsibility) => <li>{responsibility}</li>)}
+                </ul>
+              )}
+              {item.technologies?.length > 0 && (
+                <p class="about-technologies">
+                  <span>Technologies:</span> {item.technologies.join(' · ')}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
-    <section class="profile-section" aria-labelledby="skills-heading">
-      <div class="profile-section-heading"><span>03</span><h2 id="skills-heading">Technical skills</h2></div>
-      <div class="profile-section-content profile-skills">{skills.map((group) => <SkillGroup group={group} />)}</div>
-    </section>
+    {skills.length > 0 && (
+      <section class="about-section" aria-labelledby="about-skills-heading">
+        <h2 id="about-skills-heading">Technical skills</h2>
+        <div class="about-section-body about-skill-list">
+          {skills.map((group) => (
+            <div class="about-skill-group">
+              <h3>{group.title}</h3>
+              <p>{group.items.join(' · ')}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
 
-    <section class="profile-section" aria-labelledby="experience-heading">
-      <div class="profile-section-heading"><span>04</span><h2 id="experience-heading">Experience</h2></div>
-      <div class="profile-section-content profile-experience">{experience.map((item) => <ExperienceItem experience={item} />)}</div>
-    </section>
+    {selectedProjects.length > 0 && (
+      <section class="about-section" aria-labelledby="about-projects-heading">
+        <h2 id="about-projects-heading">Selected projects</h2>
+        <div class="about-section-body about-entry-list">
+          {selectedProjects.map((project) => (
+            <article class="about-entry about-project-entry">
+              <h3>
+                {project.url
+                  ? <a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}<span aria-hidden="true"> ↗</span></a>
+                  : project.name}
+              </h3>
+              <p class="about-project-subtitle">{project.subtitle}</p>
+              <p class="about-entry-description">{project.description}</p>
+              {project.highlights?.length > 0 && (
+                <ul class="about-bullets">
+                  {project.highlights.map((highlight) => <li>{highlight}</li>)}
+                </ul>
+              )}
+              {project.technologies?.length > 0 && (
+                <p class="about-technologies">
+                  <span>Technologies:</span> {project.technologies.join(' · ')}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
-    {selectedProjects.length > 0 && <section class="profile-section" aria-labelledby="projects-heading">
-      <div class="profile-section-heading"><span>05</span><h2 id="projects-heading">Selected projects</h2></div>
-      <div class="profile-section-content profile-projects">{selectedProjects.map((project) => <ProjectCard project={project} />)}</div>
-    </section>}
+    {educationItems.length > 0 && (
+      <section class="about-section" aria-labelledby="about-education-heading">
+        <h2 id="about-education-heading">Education</h2>
+        <div class="about-section-body about-entry-list">
+          {educationItems.map((item) => (
+            <article class="about-entry about-record-entry">
+              <h3>{item.qualification}</h3>
+              <p class="about-entry-meta">{item.institution}{item.period ? ` · ${item.period}` : ''}</p>
+              {item.description && <p class="about-entry-description">{item.description}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
-    {educationItems.length > 0 && <section class="profile-section" aria-labelledby="education-heading">
-      <div class="profile-section-heading"><span>06</span><h2 id="education-heading">Education</h2></div>
-      <div class="profile-section-content profile-records">{educationItems.map((item) => <article><h3>{item.qualification}</h3><p class="record-meta">{item.institution}{item.period ? ` · ${item.period}` : ''}</p>{item.description && <p>{item.description}</p>}</article>)}</div>
-    </section>}
+    {certificationItems.length > 0 && (
+      <section class="about-section" aria-labelledby="about-certifications-heading">
+        <h2 id="about-certifications-heading">Certifications</h2>
+        <div class="about-section-body about-entry-list">
+          {certificationItems.map((item) => (
+            <article class="about-entry about-record-entry">
+              <h3>{item.name}</h3>
+              <p class="about-entry-meta">{item.issuer}{item.date ? ` · ${item.date}` : ''}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
-    {certificationItems.length > 0 && <section class="profile-section" aria-labelledby="certifications-heading">
-      <div class="profile-section-heading"><span>07</span><h2 id="certifications-heading">Certifications</h2></div>
-      <div class="profile-section-content profile-records">{certificationItems.map((item) => <article><h3>{item.name}</h3><p class="record-meta">{item.issuer}{item.date ? ` · ${item.date}` : ''}</p></article>)}</div>
-    </section>}
-
-    <div class="profile-contact-line">
-      <span>Interested in working together?</span>
-      <a href={`mailto:${contact.email}`}>Get in touch <span aria-hidden="true">↗</span></a>
+    <div class="about-contact-line">
+      <p>Interested in working together?</p>
+      <a href="/contact/">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .about-document {
+    width: min(100% - 64px, 880px);
+    padding-top: 76px;
+    padding-bottom: 112px;
+  }
+
+  .about-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 36px;
+    padding-bottom: 48px;
+  }
+
+  .about-header-copy { max-width: 720px; }
+  .about-header .eyebrow { margin-bottom: 15px; }
+  .about-header h1 { margin-bottom: 10px; font-size: clamp(44px, 6vw, 62px); }
+  .about-role { margin-bottom: 18px; color: var(--text-soft); font-size: 15px; font-weight: 600; }
+  .about-role span { padding-inline: 5px; color: var(--accent); }
+  .about-summary { max-width: 690px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
+  .about-download { flex: 0 0 auto; margin-bottom: 2px; white-space: nowrap; }
+
+  .about-section {
+    padding: 32px 0 36px;
+    border-top: 1px solid var(--line);
+  }
+
+  .about-section > h2 {
+    margin: 0 0 20px;
+    color: var(--text);
+    font-family: 'PT Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+  }
+
+  .about-section-body { max-width: 790px; }
+  .about-biography p,
+  .about-entry-description {
+    margin: 0 0 14px;
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .about-biography p:last-child,
+  .about-entry-description:last-child { margin-bottom: 0; }
+
+  .about-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 18px !important;
+    color: var(--muted) !important;
+    font-size: 12px !important;
+  }
+
+  .about-entry-list { display: grid; gap: 27px; }
+  .about-entry + .about-entry {
+    padding-top: 27px;
+    border-top: 1px solid var(--line);
+  }
+  .about-entry-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .about-entry h3 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.5;
+  }
+  .about-entry-dates {
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .about-entry-meta,
+  .about-project-subtitle {
+    margin: 0 0 13px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .about-project-subtitle { color: var(--accent); font-weight: 600; }
+  .about-entry-description { margin-bottom: 12px; }
+  .about-bullets {
+    display: grid;
+    gap: 7px;
+    margin: 12px 0 0;
+    padding-left: 19px;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .about-bullets li::marker { color: var(--accent); }
+  .about-technologies {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .about-technologies span { color: var(--text-soft); font-weight: 700; }
+  .about-project-entry h3 a { transition: color .2s ease; }
+  .about-project-entry h3 a:hover { color: var(--accent); }
+  .about-project-entry h3 a span { color: var(--accent); font-size: 13px; }
+
+  .about-skill-list { display: grid; gap: 17px; }
+  .about-skill-group h3 {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .about-skill-group p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .about-record-entry h3 { margin-bottom: 4px; }
+  .about-contact-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 24px;
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+  }
+  .about-contact-line p { margin: 0; color: var(--muted); font-size: 13px; }
+  .about-contact-line a { color: var(--accent); font-size: 13px; font-weight: 700; }
+  .about-contact-line a span { margin-left: 4px; }
+
+  @media (max-width: 680px) {
+    .about-document { width: min(100% - 40px, 880px); padding-top: 52px; padding-bottom: 78px; }
+    .about-header { align-items: flex-start; flex-direction: column; gap: 22px; padding-bottom: 34px; }
+    .about-summary { font-size: 14px; }
+    .about-section { padding: 25px 0 28px; }
+    .about-section > h2 { margin-bottom: 15px; font-size: 22px; }
+    .about-entry-heading { align-items: flex-start; flex-direction: column; gap: 0; }
+    .about-entry-dates { margin-bottom: 7px; }
+    .about-contact-line { align-items: flex-start; flex-direction: column; gap: 8px; }
+  }
+</style>

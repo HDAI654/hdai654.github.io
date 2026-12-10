@@ -9,44 +9,30 @@
   "profileImage": "/images/hamed-amiri-backend-engineer.jpg",
   "hero": {
     "eyebrow": "SOFTWARE ENGINEER",
-    "stats": [
-      {
-        "value": "Python",
-        "label": "Primary Language"
-      },
-      {
-        "value": "Go",
-        "label": "Backend Engineering"
-      },
-      {
-        "value": "Systems",
-        "label": "Architecture Focus"
-      }
-    ],
     "descriptionParts": [
       {
-        "text": "Software Engineer specializing in "
+        "text": "Software Engineer focused on "
       },
       {
-        "text": "backend and distributed systems",
+        "text": "backend engineering and distributed systems",
         "highlight": true
       },
       {
-        "text": ", building "
+        "text": ", building API-driven services with "
       },
       {
-        "text": "microservices",
+        "text": "Python, Go",
         "highlight": true
       },
       {
         "text": " and "
       },
       {
-        "text": "event-driven architectures",
+        "text": "C",
         "highlight": true
       },
       {
-        "text": " with Python and Go."
+        "text": "."
       }
     ]
   },
@@ -54,18 +40,9 @@
     "eyebrow": "ABOUT ME",
     "heading": "A bit about who I am",
     "biography": [
-      "I'm Hamed Amiri — a Software Engineer focused on backend and distributed systems. I build microservices, event-driven systems, and API-driven applications with Python and Go.",
-      "I focus on system design, software architecture, and clear domain boundaries through Domain-Driven Design, Clean Architecture, and Hexagonal Architecture."
+      "I’m a Software Engineer focused on backend development and distributed systems. My work involves building API-driven applications and backend services, primarily with Python and Go.",
+      "Beyond implementation, I’m interested in software architecture and system design. I explore concepts and practices such as Domain-Driven Design (DDD), Clean Architecture, and Hexagonal Architecture to better understand how to structure software, define system boundaries, and manage complexity."
     ],
-    "professionalSummary": "Software Engineer focused on backend engineering and distributed systems. Experienced in designing API-driven applications, microservices, and event-driven workflows with Python and Go. Interested in software architecture, system design, and building maintainable systems with clear domain boundaries.",
-    "interests": [
-      "Backend Engineering",
-      "Software Architecture",
-      "Distributed Systems",
-      "System Design",
-      "AI Systems Architecture",
-      "Computer Science"
-    ],
-    "subtitle": "Backend Engineering & Distributed Systems"
+    "subtitle": "Software Engineer | Backend Engineering & Distributed Systems"
   }
 }
